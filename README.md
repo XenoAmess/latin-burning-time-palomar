@@ -1,19 +1,22 @@
 # Parallel Completion Times of Minimum Lazy Burning Sets in Elementary Abelian Group Tables
 
-Lean proofs for [Jin Xu, preprint v1](https://doi.org/10.5281/zenodo.25624982).
+Lean proofs for [Jin Xu, preprint v2](https://doi.org/10.5281/zenodo.25626343).
 The [version record](paper-release.json) identifies the paper and the
 [license](LICENSE) covers this proof repository.
 
 ## What is compared
 
-The 73 project modules rooted at [Burning.lean](Burning.lean) are the
-unmodified Lean sources from the v1 ZIP. The [solution](Solution.lean)
+The 74 project modules rooted at [Burning.lean](Burning.lean) are the
+unmodified Lean sources from the v2 ZIP. The [solution](Solution.lean)
 imports them. The [challenge](Challenge.lean) imports only Mathlib.
-It restates the definitions with their bodies and the 210 public theorems
+It restates the definitions with their bodies and the 214 public theorems
 with one intentional proof placeholder per target. The two modules are
 compiled separately. No proof imports the challenge. The [configuration](comparator.json)
-selects all these theorems, including the 164 distinct proof entry points in
+selects all these theorems, including the 168 distinct proof entry points in
 the statement index and 46 further supporting statements.
+
+The [revision module](Burning/Revised.lean) verifies the two substitutions
+in the example at 13 and the shorter argument at 11.
 
 Start with [the simultaneous update](Burning/Basic.lean). The copies of the
 additive group represent rows, columns and negated symbols. The seeds are
@@ -46,7 +49,7 @@ commit of this repository. A preflight does not create a registry entry.
 
 ## Paper to Lean index
 
-All names belong to the Burning namespace. Group IDs follow the v1 ZIP.
+All names belong to the Burning namespace. Group IDs follow the v2 ZIP.
 A theorem can support more than one group.
 
 | ID | Location | Proof entry points |
@@ -56,7 +59,7 @@ A theorem can support more than one group.
 | T3 | Theorem 2, §§7.1–7.2 | `binary_slots_iff`, `weight_iff`, `covers_good`, `good_pos_iff`, `empty_good_iff`, `binary_deadline`, `binary_check`, `binary_floors`, `binary_fast`, `balanced_can_iff`, `concentrated_can_iff`, `all_can_iff` |
 | T4 | Theorem 2, §7.3 | `three_local`, `ternary_local_iff`, `ternary_iff`, `three_empty_iff`, `ternary_check`, `balanced_threeCan_iff`, `concentrated_threeCan_iff`, `all_threeCan_iff`, `ternary_fast`, `ternary_gap` |
 | T5 | Theorem 2, §7.2 | `binary_spectrum`, `spectrum_iff`, `spectrum_width`, `spectrum_between`, `spectrum_middle`, `sharp_spectrum`, `nine_spectrum`, `nine_fastest` |
-| T6 | Theorem 3 and §6 | `familyU_strict`, `family_power`, `family_coeff`, `eleven_pass`, `eleven_fail`, `family_pass`, `family_fail`, `earlier_impossible`, `imbalanced`, `next_eleven`, `eleven_times`, `move_seed`, `eleven_transfer` |
+| T6 | Theorem 3 and §6 | `familyU_strict`, `family_power`, `family_coeff`, `eleven_pass`, `eleven_fail`, `family_pass`, `family_fail`, `earlier_impossible`, `imbalanced`, `next_eleven`, `eleven_times`, `move_seed`, `eleven_transfer`, `revised_preceding`, `revised_following`, `revised_five_columns` |
 | T7 | Theorem 1, Proposition 9, §§3.2 and 8 | `height_mono`, `height_shift`, `height_neg`, `height_neg_one`, `height_step`, `empty_deadline`, `slow_mono`, `slowest`, `every_deadline` |
 | T8 | Theorem 1, §§1.2 and 3.1 | `full_deadline`, `some_deadline`, `every_deadline`, `saturation`, `exact_succ_iff`, `full_mono`, `allocation_count`, `allCheck_iff_paired`, `check_iff_paired`, `pairMax_spec`, `PairTest.iff_triples`, `ceilBound_le`, `scan_cubic`, `slowest` |
 | L5 | Lemma 5 and §2.2 | `diag_succ`, `off_succ`, `diag_parity`, `diag_add_two_off`, `burn_step`, `frontier`, `slots_iff`, `eval_iff`, `signed_units_iff`, `burn_coords` |
@@ -71,7 +74,7 @@ A theorem can support more than one group.
 | T10 | Theorem 12 and §§4.1–4.2 | `gap_margin`, `individual_margin`, `critical_ranges`, `critical_necessary`, `critical_deadline`, `critical_nine`, `twenty_seven`, `nearby_count`, `next_balanced`, `no_earlier` |
 | T11 | Corollary 13 and §4.2 | `ten_totals`, `positive_window`, `center_eventually`, `large_total`, `repeat_center`, `repeat_critical`, `repeat_distances`, `power_cycle`, `finite_search` |
 | T12 | Theorem A, §§5.1–5.3 | `large_progression`, `large_phase`, `phase_bounds`, `tight_iff_faces`, `sharp_loss`, `sharp_win`, `phase_distance_lower`, `phase_distance_upper`, `sharp_distance`, `infinitely_many_ranks`, `linear_distance`, `nearest_times` |
-| E3 | §1.1 and §5, example | `thirteen_example`, `nearest_times`, `allocation_times` |
+| E3 | §§1.1, 4.1 and 5, example | `thirteen_example`, `nearest_times`, `allocation_times`, `worked_thirteen` |
 
 ## Additional proof lemmas by module
 

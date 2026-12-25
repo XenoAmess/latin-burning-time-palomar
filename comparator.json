@@ -211,7 +211,11 @@
     "Burning.repeat_critical",
     "Burning.repeat_center",
     "Burning.repeat_distances",
-    "Burning.finite_search"
+    "Burning.finite_search",
+    "Burning.worked_thirteen",
+    "Burning.revised_preceding",
+    "Burning.revised_following",
+    "Burning.revised_five_columns"
   ],
   "definition_names": [],
   "permitted_axioms": [

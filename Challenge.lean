@@ -839,4 +839,23 @@ theorem repeat_distances (hp : 5 ≤ p) (hN : 120*(p:ℤ)^2 ≤ N) (hw : WindowA
 theorem finite_search (hp : 5 ≤ p) (hs : 120*(p:ℤ)^2 + 6 ≤ center p start) (hN : 3 ≤ N) (hd : 0 < d) (h :
     Nearest p N n d) : ∃ M k, 3 ≤ M ∧ k < start+p^2 ∧ WindowAt p M k ∧ Nearest p M k d := by sorry
 end
+section -- Burning.Revised
+theorem worked_thirteen :
+    let row := fun (a b : ℕ) =>
+      let d : ℤ := diag 17
+      let e : ℤ := off 17
+      let k := (e-4*b)%13
+      (k, topLine 13 a d k 5, topLine 13 b e k 4,
+        k + topLine 13 a d k 5 + 2 * topLine 13 b e k 4)
+    (diag 17, off 17) = (43690, 43691) ∧
+    row 10142 10143 = (12, 48005, 41528, 131073) ∧
+    row 10140 10144 = (8, 48000, 41532, 131072) := by sorry
+theorem revised_preceding (h : ℕ) {a b c : ℕ} (ha : Allocation (36 + 33 * familyU h) a b c) : ¬ Deadline 11 a
+    b c (6 + 4 * h) := by sorry
+theorem revised_following (h : ℕ) : Deadline 11 (12+11*familyU h) (12+11*familyU h) (12+11*familyU h) (8+4*h)
+    := by sorry
+theorem revised_five_columns (d k q : ℤ) (hd : d = 42 ∨ d = 43) (hk : 0 ≤ k) (hk' : k ≤ 10) (hq : RangeQ 11 q)
+    : topLine 11 11 d k q - q*7 ≤ max 12 (15-k) ∧ topLine 11 12 d k q - q*7 ≤ min 16 (22-k) ∧ topLine 11 13 d
+    k q - q*7 ≤ max 16 (min 20 (22-k)) := by sorry
+end
 end Burning

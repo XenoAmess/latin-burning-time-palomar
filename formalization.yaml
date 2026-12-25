@@ -20,11 +20,11 @@ classification:
 sources:
   - title: Parallel Completion Times of Minimum Lazy Burning Sets in Elementary Abelian Group Tables
     type: article
-    id: 10.5281/zenodo.25624982
-    location: https://doi.org/10.5281/zenodo.25624982
+    id: 10.5281/zenodo.25626343
+    location: https://doi.org/10.5281/zenodo.25626343
     relationship: formalizes
     authors: [Jin Xu]
-    note: The preprint and reproducibility archive, version 1.
+    note: The preprint and reproducibility archive, version 2.
 status:
   scope: >-
     All 21 groups in the paper statement index, including the main
@@ -574,7 +574,7 @@ alignment:
       lean: Burning.sorted_times
       module: Solution
       status: proved
-    - source: "Proposition 4 and §2.1 / Theorem A and §1.1 / §1.1 and §5, example"
+    - source: "Proposition 4 and §2.1 / Theorem A and §1.1 / §§1.1, 4.1 and 5, example"
       lean: Burning.allocation_times
       module: Solution
       status: proved
@@ -818,7 +818,7 @@ alignment:
       lean: Burning.distances_iff
       module: Solution
       status: proved
-    - source: "Theorem A and §1.1 / Theorem A, §§5.1–5.3 / §1.1 and §5, example"
+    - source: "Theorem A and §1.1 / Theorem A, §§5.1–5.3 / §§1.1, 4.1 and 5, example"
       lean: Burning.nearest_times
       module: Solution
       status: proved
@@ -850,7 +850,7 @@ alignment:
       lean: Burning.twenty_seven
       module: Solution
       status: proved
-    - source: "§1.1 and §5, example"
+    - source: "§§1.1, 4.1 and 5, example"
       lean: Burning.thirteen_example
       module: Solution
       status: proved
@@ -896,5 +896,21 @@ alignment:
       status: proved
     - source: "Corollary 13 and §4.2"
       lean: Burning.finite_search
+      module: Solution
+      status: proved
+    - source: "§§1.1, 4.1 and 5, example"
+      lean: Burning.worked_thirteen
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.revised_preceding
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.revised_following
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.revised_five_columns
       module: Solution
       status: proved
