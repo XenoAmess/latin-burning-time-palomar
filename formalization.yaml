@@ -1,0 +1,900 @@
+version: "v0.4"
+project:
+  name: Parallel Completion Times of Minimum Lazy Burning Sets in Elementary Abelian Group Tables
+  description: >-
+    Determine parallel completion times for minimum lazy burning sets
+    in the three-partite hypergraph of an elementary abelian group table.
+    The time depends only on the three seed counts. We give an exact
+    deadline criterion, the slowest allocation and a finite search for
+    the maximum distance of a nearest fastest allocation from balance.
+    This distance has a uniform upper bound linear in the characteristic,
+    and an infinite family shows the linear order is necessary.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05B15, 05C65]
+sources:
+  - title: Parallel Completion Times of Minimum Lazy Burning Sets in Elementary Abelian Group Tables
+    type: article
+    id: 10.5281/zenodo.25624982
+    location: https://doi.org/10.5281/zenodo.25624982
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: The preprint and reproducibility archive, version 1.
+status:
+  scope: >-
+    All 21 groups in the paper statement index, including the main
+    results, examples and arithmetic bounds. The challenge lists every
+    public theorem of the Lean project. Its proof placeholders are
+    confined to the independent statement file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        OpenAI ChatGPT and Codex were used for research, mathematical
+        arguments, Lean proofs, computation, drafting, editing, statement
+        extraction and verification setup with Lean 4.37.1 and Mathlib.
+  notes: Jin Xu is the responsible maintainer.
+fidelity:
+  divergences: >-
+    Some claims are split across multiple formal statements. The arithmetic
+    test uses a zero-based exponent equal to the positive deadline minus
+    one. The distance is a transfer count on allocations. The arithmetic
+    cost counts scalar evaluations with the common power supplied.
+    Code execution times, implementation correctness, literature claims
+    and open questions are outside the mathematical verification.
+review:
+  status: agent-reviewed
+  notes: Internal statement and proof checks. No claim of external peer review.
+alignment:
+  namespace: Burning
+  statements:
+    - source: "Auxiliary lemma in Burning.Basis"
+      lean: Burning.lift_burn_mem
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Basis"
+      lean: Burning.liftSeed_span
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.finrank_lift
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.full_card_ge
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.seedBasis_apply
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Basis"
+      lean: Burning.two_of_span
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Basis"
+      lean: Burning.two_of_full
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Basis"
+      lean: Burning.full_of_liftSeed_span
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.full_iff_liftSeed_span
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.realizeAB
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.realize
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.two_cards
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.minimum_size
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Units"
+      lean: Burning.units_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.signed_units_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.eval_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Transport"
+      lean: Burning.sum_slots
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.diag_succ
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.off_succ
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.diag_add_two_off
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.diag_parity
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.burn_step
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.frontier
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Frontier"
+      lean: Burning.burn_eq_univ_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Slots"
+      lean: Burning.split_union_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 5 and §2.2"
+      lean: Burning.slots_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3 / Lemma 5 and §2.2"
+      lean: Burning.burn_coords
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Residues"
+      lean: Burning.valid_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Residues"
+      lean: Burning.allSupply_any
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Residues"
+      lean: Burning.rotate_supply
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.covers_supply
+      module: Solution
+      status: proved
+    - source: "Lemma 6 and §2.3"
+      lean: Burning.peak_exists
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Peak"
+      lean: Burning.Peak.unique
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Peak"
+      lean: Burning.line_concave
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Peak"
+      lean: Burning.active_adj
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Peak"
+      lean: Burning.active_between
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.dual
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.check_of_peak
+      module: Solution
+      status: proved
+    - source: "Lemma 6 and §2.3"
+      lean: Burning.cost_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3 / Lemma 6 and §2.3"
+      lean: Burning.supply_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 7 and §3"
+      lean: Burning.topLine_bound
+      module: Solution
+      status: proved
+    - source: "Lemma 7 and §3"
+      lean: Burning.topLine_attain
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.allSupply_empty
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Extrema"
+      lean: Burning.balanced_allocation
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Extrema"
+      lean: Burning.concentrated_allocation
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.balanced_can_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.concentrated_can_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Extrema"
+      lean: Burning.can_lower_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Extrema"
+      lean: Burning.can_upper_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Extrema"
+      lean: Burning.exists_can_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.all_can_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.allSupply_pos
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Criterion"
+      lean: Burning.full_rotate
+      module: Solution
+      status: proved
+    - source: "Theorem 8 and §3"
+      lean: Burning.full_supply
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1 / Theorem 8 and §3 / Theorem 1, §§1.2 and 3.1"
+      lean: Burning.full_deadline
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Weight"
+      lean: Burning.wt_le
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Weight"
+      lean: Burning.wt_eq_sum_val
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Weight"
+      lean: Burning.wt_sum
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Weight"
+      lean: Burning.exists_wt
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.weight_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.binary_slots_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.good_pos_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.empty_good_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Spectrum"
+      lean: Burning.can_mono
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Spectrum"
+      lean: Burning.onTime_succ_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.spectrum_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.spectrum_width
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.spectrum_between
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.spectrum_middle
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.sharp_spectrum
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.nine_spectrum
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.nine_fastest
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.covers_good
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.binary_deadline
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.binary_check
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.three_local
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.ternary_local_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.ternary_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.three_empty_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.balanced_threeCan_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.concentrated_threeCan_iff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.TernaryEnds"
+      lean: Burning.threeCan_lower_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.TernaryEnds"
+      lean: Burning.threeCan_upper_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.TernaryEnds"
+      lean: Burning.exists_threeCan_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.all_threeCan_iff
+      module: Solution
+      status: proved
+    - source: "Lemma 7 and §3"
+      lean: Burning.height_spec
+      module: Solution
+      status: proved
+    - source: "Lemma 7 and §3"
+      lean: Burning.topLine_z_bound
+      module: Solution
+      status: proved
+    - source: "Lemma 7 and §3"
+      lean: Burning.topLine_z_attain
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.HeightMono"
+      lean: Burning.height_bound
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.HeightMono"
+      lean: Burning.height_attain
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.height_mono
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.height_shift
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.height_neg
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.height_neg_one
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.height_step
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.ternary_check
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.empty_deadline
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8"
+      lean: Burning.slow_mono
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_two_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_three_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.gt_three_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_four_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_five_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_five_five
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.SmallHeight"
+      lean: Burning.ht_seven_five
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.halfProd_bounds
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.le_halfProd
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.topLine_scaled_bounds
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.ht_upper
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.ht_lower
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.HeightBounds"
+      lean: Burning.ht_coarse
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.ht_one
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.small_budget
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.large_budget
+      module: Solution
+      status: proved
+    - source: "Lemma 14, §§3.2 and 8"
+      lean: Burning.slow_positive
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8 / Theorem 1, §§1.2 and 3.1"
+      lean: Burning.slowest
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.family_power
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.familyU_strict
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.family_coeff
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Family"
+      lean: Burning.expand_allCheck
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.family_pass
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.family_fail
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.eleven_pass
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.eleven_fail
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.imbalanced
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.earlier_impossible
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.next_eleven
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1"
+      lean: Burning.unsatisfied_zero
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1 / Theorem A and §1.1"
+      lean: Burning.sorted_times
+      module: Solution
+      status: proved
+    - source: "Proposition 4 and §2.1 / Theorem A and §1.1 / §1.1 and §5, example"
+      lean: Burning.allocation_times
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.some_deadline
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 9, §§3.2 and 8 / Theorem 1, §§1.2 and 3.1"
+      lean: Burning.every_deadline
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.full_mono
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.exact_succ_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.binary_fast
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.ternary_fast
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.2"
+      lean: Burning.binary_spectrum
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.eleven_times
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §7.3"
+      lean: Burning.ternary_gap
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Paired"
+      lean: Burning.pair_nonempty
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.pairMax_spec
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.ceilBound_le
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.PairTest.iff_triples
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.check_iff_paired
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Paired"
+      lean: Burning.topLine_zero
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.allCheck_iff_paired
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.scan_cubic
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.allocation_count
+      module: Solution
+      status: proved
+    - source: "Theorem 1, §§1.2 and 3.1"
+      lean: Burning.saturation
+      module: Solution
+      status: proved
+    - source: "§1, motivating example"
+      lean: Burning.binary_rank_one
+      module: Solution
+      status: proved
+    - source: "§3.1, arithmetic conventions"
+      lean: Burning.power_log
+      module: Solution
+      status: proved
+    - source: "§3.1, arithmetic conventions"
+      lean: Burning.scalar_step
+      module: Solution
+      status: proved
+    - source: "§3.1, arithmetic conventions"
+      lean: Burning.scalar_width
+      module: Solution
+      status: proved
+    - source: "§3.1, arithmetic conventions"
+      lean: Burning.scalar_inputs
+      module: Solution
+      status: proved
+    - source: "Theorem 2, §§7.1–7.2"
+      lean: Burning.binary_floors
+      module: Solution
+      status: proved
+    - source: "§1, motivating example"
+      lean: Burning.rank_one_example
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Pair"
+      lean: Burning.rebalance_pair
+      module: Solution
+      status: proved
+    - source: "Auxiliary lemma in Burning.Smooth"
+      lean: Burning.smooth
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.move_seed
+      module: Solution
+      status: proved
+    - source: "Theorem 3 and §6"
+      lean: Burning.eleven_transfer
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.scale_cases
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.scale_eq
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.scale_pos
+      module: Solution
+      status: proved
+    - source: "Lemma 11 and §4.1"
+      lean: Burning.tight_iff_facets
+      module: Solution
+      status: proved
+    - source: "Lemma 11 and §4.1"
+      lean: Burning.tight_iff_three
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.tight_iff_faces
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.phase_bounds
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.sharp_win
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.sharp_loss
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.slopes_max
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.slopes_gap
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.safe_slopes
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.balanced_win
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.gap_margin
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.individual_margin
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.positive_obstruction
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.empty_window
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.balance_gap
+      module: Solution
+      status: proved
+    - source: "Lemma 10 and §4"
+      lean: Burning.deadline_window
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.critical_ranges
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.critical_necessary
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.critical_deadline
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1"
+      lean: Burning.distance_eq
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1"
+      lean: Burning.distance_bounds
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.nearby_count
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.phase_distance_lower
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.phase_distance_upper
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.large_progression
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.large_phase
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1"
+      lean: Burning.distances_iff
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1 / Theorem A, §§5.1–5.3 / §1.1 and §5, example"
+      lean: Burning.nearest_times
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1"
+      lean: Burning.nearest_exists
+      module: Solution
+      status: proved
+    - source: "Theorem A and §1.1"
+      lean: Burning.close_to_balance
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.sharp_distance
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.infinitely_many_ranks
+      module: Solution
+      status: proved
+    - source: "Theorem A, §§5.1–5.3"
+      lean: Burning.linear_distance
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.critical_nine
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.twenty_seven
+      module: Solution
+      status: proved
+    - source: "§1.1 and §5, example"
+      lean: Burning.thirteen_example
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.ten_totals
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.positive_window
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.next_balanced
+      module: Solution
+      status: proved
+    - source: "Theorem 12 and §§4.1–4.2"
+      lean: Burning.no_earlier
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.center_eventually
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.large_total
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.power_cycle
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.repeat_critical
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.repeat_center
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.repeat_distances
+      module: Solution
+      status: proved
+    - source: "Corollary 13 and §4.2"
+      lean: Burning.finite_search
+      module: Solution
+      status: proved
